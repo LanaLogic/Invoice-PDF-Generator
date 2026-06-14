@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Счёт {{ invoice.invoice_id }}</title>
+  <style>
+    @font-face {
+      font-family: "DejaVu Sans";
+      src: url("../assets/fonts/DejaVuSans.ttf");
+    }
+
+    body {
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 12pt;
+      color: #222;
+      margin: 40px;
+    }
+
+    h1 {
+      font-size: 20pt;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #333;
+      padding-bottom: 8px;
+    }
+
+    .info {
+      margin-bottom: 24px;
+    }
+
+    .info p {
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+
+    td.number {
+      text-align: right;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 14pt;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Счёт {{ invoice.invoice_id }}</h1>
+
+  <div class="info">
+    <p><strong>Компания:</strong> {{ invoice.company }}</p>
+    <p><strong>Клиент:</strong> {{ invoice.client }}</p>
+    <p><strong>Дата:</strong> {{ invoice.date }}</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Товар / услуга</th>
+        <th>Кол-во</th>
+        <th>Цена</th>
+        <th>Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in invoice.items %}
+      <tr>
+        <td>{{ item.product }}</td>
+        <td class="number">{{ item.qty }}</td>
+        <td class="number">{{ "%.2f"|format(item.price) }}</td>
+        <td class="number">{{ "%.2f"|format(item.amount) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="total">Итого: {{ "%.2f"|format(invoice.total) }} ₽</p>
+</body>
+</html>
